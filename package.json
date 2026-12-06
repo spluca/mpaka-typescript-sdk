@@ -1,6 +1,6 @@
 {
   "name": "@mpaka/sdk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Official asynchronous Node.js SDK for the mPaka API",
   "license": "MIT",
   "type": "module",
