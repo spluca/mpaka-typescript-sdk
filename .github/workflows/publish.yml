@@ -1,0 +1,49 @@
+name: Publish to npm
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Upgrade npm for trusted publishing
+        run: npm install --global npm@latest
+
+      - name: Verify tag matches package version
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            const version = JSON.parse(readFileSync("package.json", "utf8")).version;
+            const tag = process.env.RELEASE_TAG.replace(/^v/, "");
+            if (tag !== version) throw new Error(`Release tag ${tag} does not match package version ${version}`);
+          '
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and run HTTP tests
+        run: npm test
+
+      - name: Publish package to npm
+        run: npm publish --access public
