@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-pack:
+    name: Node.js ${{ matrix.node-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ['20', '22', '24', '26']
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and run HTTP tests
+        run: npm test
+
+      - name: Pack and install in a clean consumer
+        run: |
+          mkdir -p "$RUNNER_TEMP/mpaka-consumer"
+          npm pack --pack-destination "$RUNNER_TEMP/mpaka-consumer"
+          cd "$RUNNER_TEMP/mpaka-consumer"
+          npm init -y
+          npm install ./mpaka-sdk-0.1.0.tgz
+          node --input-type=module -e "import('@mpaka/sdk').then(({ MpakaClient }) => { if (!MpakaClient) process.exit(1); })"
