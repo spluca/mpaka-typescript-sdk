@@ -4,8 +4,15 @@
   "description": "Official asynchronous Node.js SDK for the mPaka API",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=20" },
-  "files": ["dist", "README.md", "CONTRACT.md", "LICENSE"],
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CONTRACT.md",
+    "LICENSE"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -13,6 +20,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/spluca/mpaka-typescript-sdk.git"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
