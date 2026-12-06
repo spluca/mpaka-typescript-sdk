@@ -40,5 +40,5 @@ jobs:
           npm pack --pack-destination "$RUNNER_TEMP/mpaka-consumer"
           cd "$RUNNER_TEMP/mpaka-consumer"
           npm init -y
-          npm install ./mpaka-sdk-0.1.0.tgz
+          npm install ./mpaka-sdk-*.tgz
           node --input-type=module -e "import('@mpaka/sdk').then(({ MpakaClient }) => { if (!MpakaClient) process.exit(1); })"
