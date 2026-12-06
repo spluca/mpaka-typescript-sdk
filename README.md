@@ -33,7 +33,7 @@ export MPAKA_API_KEY="your-key"
 import { MpakaClient } from "@mpaka/sdk";
 
 const client = new MpakaClient({
-  apiKey: process.env.MPAKA_API_KEY!,
+  apiKey: process.env.MPAKA_API_KEY,
   baseUrl: process.env.MPAKA_API_BASE_URL ?? "https://api.mpaka.dev",
 });
 
