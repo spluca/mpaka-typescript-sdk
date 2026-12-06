@@ -1,0 +1,25 @@
+{
+  "name": "@mpaka/sdk",
+  "version": "0.1.0",
+  "description": "Official asynchronous Node.js SDK for the mPaka API",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "files": ["dist", "README.md", "CONTRACT.md", "LICENSE"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "pack": "npm pack"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}
